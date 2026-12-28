@@ -24,6 +24,12 @@ Spotify doesn't natively support multiple account switching on desktop. This too
 
 ### Installation
 
+**App:** Download [SpotifySwitcher.zip](https://github.com/tyhallcsu/spotify-multi-account-switcher/releases/latest/download/SpotifySwitcher.zip) and extract `SpotifySwitcher.app`. The terminal commands below are for the separate [shell script](spotify-switcher.sh).
+
+**Terminal:** Keep the script in the current folder for the `./spotify-switcher.sh` examples. If you install it on your PATH, use `spotify-switcher` instead. Run `list` first to see existing profiles.
+
+Treat `~/Library/Application Support/Spotify-Profiles` as sensitive. Profiles contain saved sign-in state. Never attach the folder or its contents to an issue.
+
 ```bash
 # Download the script
 curl -O https://raw.githubusercontent.com/tyhallcsu/spotify-multi-account-switcher/main/spotify-switcher.sh
@@ -32,7 +38,7 @@ curl -O https://raw.githubusercontent.com/tyhallcsu/spotify-multi-account-switch
 chmod +x spotify-switcher.sh
 
 # Optional: Move to your PATH for global access
-mv spotify-switcher.sh /usr/local/bin/spotify-switcher
+install -m 755 spotify-switcher.sh /usr/local/bin/spotify-switcher
 ```
 
 ### First-Time Setup
@@ -65,7 +71,7 @@ mv spotify-switcher.sh /usr/local/bin/spotify-switcher
 ## 📖 Complete Usage
 
 ```bash
-spotify-switcher.sh <command> [options]
+./spotify-switcher.sh <command> [options]
 
 Commands:
   list                    Show all saved profiles
@@ -78,29 +84,14 @@ Commands:
 
 ## 🛠 Advanced Usage
 
-### Create Desktop Launchers
-
-For one-click switching from Finder or Dock:
-
-```bash
-# Create launcher scripts
-echo './spotify-switcher.sh switch work' > ~/Desktop/Spotify-Work.command
-echo './spotify-switcher.sh switch personal' > ~/Desktop/Spotify-Personal.command
-
-# Make them executable
-chmod +x ~/Desktop/Spotify-*.command
-```
-
-Double-click to switch accounts instantly.
-
 ### Add to Shell Profile
 
-Add to your `~/.zshrc` or `~/.bash_profile`:
+After installing the command on your PATH, check that `spotify-switcher list` works from a different directory. Add these aliases to your `~/.zshrc` or `~/.bash_profile` if your profiles are named `work` and `personal`.
 
 ```bash
-alias spotify-work='spotify-switcher.sh switch work'
-alias spotify-personal='spotify-switcher.sh switch personal'
-alias spotify-list='spotify-switcher.sh list'
+alias spotify-work='spotify-switcher switch work'
+alias spotify-personal='spotify-switcher switch personal'
+alias spotify-list='spotify-switcher list'
 ```
 
 ## ⚙️ How It Works
